@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Interaktif - Infografis Teknologi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .worksheet-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 0 0 16px 0;
+            text-align: center;
+        }
+
+        .subject-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .info-item {
+            background: #f7fafc;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #2d3748;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            width: 100%;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .objectives-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .objectives-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0 0 20px 0;
+        }
+
+        .objectives-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .objective-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .objective-item:hover {
+            background: #edf2f7;
+            transform: translateX(4px);
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .objective-item.checked .checkbox {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .checkmark {
+            color: white;
+            font-size: 16px;
+            display: none;
+        }
+
+        .objective-item.checked .checkmark {
+            display: block;
+        }
+
+        .objective-text {
+            font-size: 16px;
+            color: #2d3748;
+            line-height: 1.5;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .section-icon {
+            font-size: 32px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            font-weight: 600;
+            color: #667eea;
+            margin: 0 0 20px 0;
+        }
+
+        .question-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .question-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .list-input {
+            min-height: 40px;
+        }
+
+        .discussion-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .discussion-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .save-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .save-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .save-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 24px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #718096;
+            text-align: center;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .toast-icon {
+            font-size: 24px;
+        }
+
+        .toast-message {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .matching-table {
+            background: #f7fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 60px 150px 100px 1fr;
+            background: #667eea;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 60px 150px 100px 1fr;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-row:hover {
+            background: #edf2f7;
+        }
+
+        .table-cell {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .table-cell:last-child {
+            border-right: none;
+        }
+
+        .table-cell.definition {
+            justify-content: flex-start;
+            text-align: left;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .match-input {
+            width: 50px;
+            padding: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: lowercase;
+            transition: all 0.3s ease;
+        }
+
+        .match-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .word-bank {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .word-bank-label {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .word-bank-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .word-tag {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            color: #667eea;
+            font-size: 14px;
+            border: 2px solid #667eea;
+        }
+
+        .fill-blank-question {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .blank-number {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 18px;
+            min-width: 30px;
+        }
+
+        .blank-text {
+            flex: 1;
+            font-size: 16px;
+            color: #2d3748;
+            line-height: 1.8;
+        }
+
+        .inline-input {
+            border: none;
+            border-bottom: 2px solid #667eea;
+            padding: 4px 8px;
+            font-size: 16px;
+            min-width: 150px;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        .inline-input:focus {
+            outline: none;
+            background: #f7fafc;
+            border-bottom-color: #764ba2;
+        }
+
+        .infographic-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 24px 0;
+        }
+
+        .chart-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .bar-chart {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .chart-bar-detailed {
+            margin-bottom: 20px;
+        }
+
+        .bar-label-main {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .bar-fill-detailed {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 16px;
+            transition: all 0.5s ease;
+        }
+
+        .bar-value-detailed {
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .bar-icons {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .chart-footer {
+            color: white;
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .text-component {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .text-component-title {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 16px 0;
+        }
+
+        .text-paragraph {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .text-paragraph:last-child {
+            margin-bottom: 0;
+        }
+
+        .calculation-grid {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .calc-input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .calc-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ranking-item label {
+            font-weight: 700;
+            color: #667eea;
+            min-width: 40px;
+        }
+
+        .ranking-input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .interpretation-table {
+            background: #f7fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+
+        .interp-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 120px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .interp-row:last-child {
+            border-bottom: none;
+        }
+
+        .interp-header {
+            background: #667eea;
+            color: white;
+            font-weight: 700;
+        }
+
+        .interp-cell {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .interp-cell:last-child {
+            border-right: none;
+        }
+
+        .small-input {
+            padding: 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .small-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .percent-input {
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .percent-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .multiple-choice {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice-item:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+        }
+
+        .choice-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .choice-item span {
+            font-size: 15px;
+            color: #2d3748;
+        }
+
+        .tf-table {
+            background: #f7fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+        }
+
+        .tf-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 100px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tf-row:last-child {
+            border-bottom: none;
+        }
+
+        .tf-row:hover:not(.tf-header) {
+            background: #edf2f7;
+        }
+
+        .tf-header {
+            background: #667eea;
+            color: white;
+            font-weight: 700;
+        }
+
+        .tf-cell {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .tf-cell:last-child {
+            border-right: none;
+        }
+
+        .tf-cell.tf-statement {
+            justify-content: flex-start;
+            text-align: left;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        .tf-input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .tf-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .header-card,
+            .objectives-card,
+            .section-card {
+                padding: 20px;
+            }
+
+            .worksheet-title {
+                font-size: 24px;
+            }
+
+            .subject-info {
+                grid-template-columns: 1fr;
+            }
+
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+
+            .table-header,
+            .table-row {
+                grid-template-columns: 50px 120px 80px 1fr;
+                font-size: 13px;
+            }
+
+            .table-cell {
+                padding: 12px 8px;
+            }
+
+            .ranking-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interp-row {
+                grid-template-columns: 1fr;
+            }
+
+            .interp-cell {
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .interp-cell:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginScreen" class="container" style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+        <div class="header-card" style="max-width: 500px; width: 100%;">
+            <h1 style="font-size: 28px; font-weight: 700; color: #667eea; margin: 0 0 16px 0; text-align: center;">🔐 Login Siswa</h1>
+            <p style="color: #718096; text-align: center; margin-bottom: 32px;">Masukkan nama dan kelas Anda untuk mengakses LKPD</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="input-group">
+                    <label for="loginName">Nama Lengkap:</label>
+                    <input type="text" id="loginName" placeholder="Masukkan nama lengkap" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="loginClass">Kelas:</label>
+                    <select id="loginClass" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="XI TJKT 1">XI TJKT 1</option>
+                        <option value="XI TJKT 2">XI TJKT 2</option>
+                    </select>
+                </div>
+                
+                <button class="save-btn" onclick="handleLogin()" style="width: 100%; margin-top: 8px; justify-content: center;">
+                    🚀 Mulai Mengerjakan
+                </button>
+            </div>
+            
+            <div id="loginError" style="display: none; background: #fed7d7; color: #c53030; padding: 12px; border-radius: 8px; margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600;"></div>
+        </div>
+    </div>
+
+    <div id="mainWorksheet" class="container" style="display: none;">
+        <div class="header-card">
+            <h1 class="worksheet-title">INFORMASI TEKNOLOGI VISUAL DAN INFOGRAFIS</h1>
+            
+            <div class="subject-info">
+                <div class="info-item">
+                    <div class="info-label">Mata Pelajaran</div>
+                    <div class="info-value">Bahasa Inggris</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Kelas/Semester</div>
+                    <div class="info-value">XI / 1</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Materi</div>
+                    <div class="info-value">Multimodal Text - Tech Infographics</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Alokasi Waktu</div>
+                    <div class="info-value">120 menit</div>
+                </div>
+            </div>
+
+            <div class="student-info">
+                <div class="input-group">
+                    <label for="studentName">Nama Siswa:</label>
+                    <input type="text" id="studentName" readonly>
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">Kelas:</label>
+                    <input type="text" id="studentClass" readonly>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Selesai</div>
+        </div>
+
+        <div class="objectives-card">
+            <h2 class="objectives-title">🎯 TUJUAN PEMBELAJARAN</h2>
+            <p style="color: #718096; margin-bottom: 20px;">Setelah mempelajari materi ini, saya dapat:</p>
+            <div class="objectives-list">
+                <div class="objective-item" onclick="toggleObjective(this)">
+                    <div class="checkbox"><span class="checkmark">✓</span></div>
+                    <div class="objective-text">Memahami kosakata informasi visual dalam teknologi</div>
+                </div>
+                <div class="objective-item" onclick="toggleObjective(this)">
+                    <div class="checkbox"><span class="checkmark">✓</span></div>
+                    <div class="objective-text">Menganalisis infografis tentang bahasa pemrograman</div>
+                </div>
+                <div class="objective-item" onclick="toggleObjective(this)">
+                    <div class="checkbox"><span class="checkmark">✓</span></div>
+                    <div class="objective-text">Membaca dan menginterpretasi data visual</div>
+                </div>
+                <div class="objective-item" onclick="toggleObjective(this)">
+                    <div class="checkbox"><span class="checkmark">✓</span></div>
+                    <div class="objective-text">Membuat analisis sederhana dari informasi visual</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">🔥</span>
+                <h2 class="section-title">PART 1: WARM-UP ACTIVITY</h2>
+            </div>
+            <h3 class="section-subtitle">📋 Job Advertisement Sharing</h3>
+            <p style="color: #718096; margin-bottom: 24px;">Bagikan temuan homework Anda tentang job advertisement:</p>
+
+            <div class="question-box">
+                <label class="question-label">1. Job title yang saya temukan:</label>
+                <textarea class="answer-input list-input" id="jobTitle" placeholder="Contoh: Frontend Developer, Data Scientist, UI/UX Designer"></textarea>
+                <button class="save-btn" onclick="saveAnswer('jobTitle')">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">2. Tech skills yang dibutuhkan:</label>
+                <textarea class="answer-input" id="techSkills" placeholder="Contoh:&#10;- HTML, CSS, JavaScript&#10;- React.js dan Vue.js&#10;- Git version control"></textarea>
+                <button class="save-btn" onclick="saveAnswer('techSkills')">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">3. Bahasa pemrograman yang disebutkan:</label>
+                <textarea class="answer-input list-input" id="programmingLang" placeholder="Contoh: JavaScript, Python, Java, C++"></textarea>
+                <button class="save-btn" onclick="saveAnswer('programmingLang')">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="discussion-box">
+                <label class="discussion-label">💭 Pertanyaan Diskusi: Apakah ada pola skills yang sering muncul di berbagai iklan lowongan kerja?</label>
+                <textarea class="answer-input" id="discussionAnswer" placeholder="Tuliskan analisis Anda di sini..."></textarea>
+                <button class="save-btn" onclick="saveAnswer('discussionAnswer')">💾 Simpan Jawaban</button>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">📚</span>
+                <h2 class="section-title">PART 2: KOSAKATA INFORMASI VISUAL</h2>
+            </div>
+            <h3 class="section-subtitle">🔤 A. Matching Visual Elements!</h3>
+            <p style="color: #718096; margin-bottom: 20px;">Cocokkan istilah dengan definisinya (tulis huruf a-f):</p>
+
+            <div class="matching-table">
+                <div class="table-header">
+                    <div class="table-cell">No</div>
+                    <div class="table-cell">Istilah Visual</div>
+                    <div class="table-cell">Jawaban</div>
+                    <div class="table-cell">Definisi</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">1</div>
+                    <div class="table-cell"><strong>Chart</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match1" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">a) Gambar kecil yang mewakili sesuatu</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">2</div>
+                    <div class="table-cell"><strong>Graph</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match2" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">b) Angka dari 100 (%)</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">3</div>
+                    <div class="table-cell"><strong>Diagram</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match3" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">c) Cara visual untuk menunjukkan informasi menggunakan batang atau garis</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">4</div>
+                    <div class="table-cell"><strong>Icon</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match4" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">d) Gambar yang menunjukkan cara kerja sesuatu</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">5</div>
+                    <div class="table-cell"><strong>Percentage</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match5" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">e) Data atau fakta numerik</div>
+                </div>
+                <div class="table-row">
+                    <div class="table-cell">6</div>
+                    <div class="table-cell"><strong>Statistics</strong></div>
+                    <div class="table-cell"><input type="text" class="match-input" id="match6" placeholder="___" maxlength="1"></div>
+                    <div class="table-cell definition">f) Visual yang menunjukkan hubungan antar angka</div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveMatchingAnswers()">💾 Simpan Jawaban Matching</button>
+
+            <h3 class="section-subtitle" style="margin-top: 32px;">📝 B. Kosakata Komponen Visual</h3>
+            <div class="word-bank">
+                <div class="word-bank-label">Bank Kata:</div>
+                <div class="word-bank-items">
+                    <span class="word-tag">arrow</span>
+                    <span class="word-tag">color code</span>
+                    <span class="word-tag">layout</span>
+                    <span class="word-tag">trend</span>
+                    <span class="word-tag">ranking</span>
+                    <span class="word-tag">comparison</span>
+                </div>
+            </div>
+            <p style="color: #718096; margin: 20px 0;">Isi bagian yang kosong dengan kata yang tepat:</p>
+
+            <div class="fill-blank-question">
+                <div class="blank-number">1.</div>
+                <div class="blank-text">
+                    The <input type="text" class="inline-input" id="blank1" placeholder="___________"> shows which programming language is first, second, and third.
+                </div>
+            </div>
+            <div class="fill-blank-question">
+                <div class="blank-number">2.</div>
+                <div class="blank-text">
+                    The red and blue <input type="text" class="inline-input" id="blank2" placeholder="___________"> helps us see different categories.
+                </div>
+            </div>
+            <div class="fill-blank-question">
+                <div class="blank-number">3.</div>
+                <div class="blank-text">
+                    The <input type="text" class="inline-input" id="blank3" placeholder="___________"> points to important information.
+                </div>
+            </div>
+            <div class="fill-blank-question">
+                <div class="blank-number">4.</div>
+                <div class="blank-text">
+                    The <input type="text" class="inline-input" id="blank4" placeholder="___________"> of this infographic is clean and easy to read.
+                </div>
+            </div>
+            <div class="fill-blank-question">
+                <div class="blank-number">5.</div>
+                <div class="blank-text">
+                    This graph shows a <input type="text" class="inline-input" id="blank5" placeholder="___________"> of increasing Python users.
+                </div>
+            </div>
+            <div class="fill-blank-question">
+                <div class="blank-number">6.</div>
+                <div class="blank-text">
+                    The chart makes a <input type="text" class="inline-input" id="blank6" placeholder="___________"> between four languages.
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveFillBlankAnswers()">💾 Simpan Jawaban Isi Bagian Kosong</button>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">
+                <span class="section-icon">📊</span>
+                <h2 class="section-title">PART 3: ANALISIS INFOGRAFIS</h2>
+            </div>
+            <h3 class="section-subtitle">📈 BAHASA PEMROGRAMAN PALING POPULER 2024</h3>
+
+            <div class="infographic-container">
+                <div class="chart-title">BAR CHART: Programming Language Popularity</div>
+                <div class="bar-chart">
+                    <div class="chart-bar-detailed">
+                        <div class="bar-label-main">Python</div>
+                        <div class="bar-fill-detailed" style="width: 35%;">
+                            <span class="bar-value-detailed">35%</span>
+                        </div>
+                        <div class="bar-icons">💡 AI | 📊 Data Science | 🌐 Web Development</div>
+                    </div>
+
+                    <div class="chart-bar-detailed">
+                        <div class="bar-label-main">JavaScript</div>
+                        <div class="bar-fill-detailed" style="width: 30%;">
+                            <span class="bar-value-detailed">30%</span>
+                        </div>
+                        <div class="bar-icons">🌐 Websites | 📱 Mobile Apps</div>
+                    </div>
+
+                    <div class="chart-bar-detailed">
+                        <div class="bar-label-main">Java</div>
+                        <div class="bar-fill-detailed" style="width: 25%;">
+                            <span class="bar-value-detailed">25%</span>
+                        </div>
+                        <div class="bar-icons">🏢 Enterprise Software | 📱 Android Apps</div>
+                    </div>
+
+                    <div class="chart-bar-detailed">
+                        <div class="bar-label-main">C++</div>
+                        <div class="bar-fill-detailed" style="width: 15%;">
+                            <span class="bar-value-detailed">15%</span>
+                        </div>
+                        <div class="bar-icons">🎮 Games | 💻 System Programming</div>
+                    </div>
+
+                    <div class="chart-bar-detailed">
+                        <div class="bar-label-main">Others</div>
+                        <div class="bar-fill-detailed" style="width: 10%;">
+                            <span class="bar-value-detailed">10%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-footer">Source: Developer Survey 2024</div>
+            </div>
+
+            <div class="text-component">
+                <h4 class="text-component-title">📖 TEXT COMPONENT:</h4>
+                <p class="text-paragraph">Python continues to be the most popular programming language among developers worldwide. Its simple syntax makes it perfect for beginners and powerful enough for advanced projects.</p>
+                <p class="text-paragraph">JavaScript remains essential for web development, while Java stays strong in enterprise applications. C++ is still important for game development and system programming.</p>
+                <p class="text-paragraph">For TJKT students, it's recommended to learn Python or JavaScript first. Both languages have many job opportunities and online learning resources.</p>
+            </div>
+
+            <h3 class="section-subtitle" style="margin-top: 32px;">📋 A. Data Reading Questions</h3>
+            <p style="color: #718096; margin-bottom: 20px;">Jawab pertanyaan berdasarkan infografis:</p>
+
+            <div class="question-box">
+                <label class="question-label">1. Berapa persen pengembang yang menggunakan Python?</label>
+                <input type="text" class="answer-input list-input" id="dataQ1" placeholder="Answer: _______">
+                <button class="save-btn" onclick="saveAnswer('dataQ1')">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">2. Bahasa pemrograman mana yang berada di posisi kedua?</label>
+                <input type="text" class="answer-input list-input" id="dataQ2" placeholder="Answer: _______">
+                <button class="save-btn" onclick="saveAnswer('dataQ2')">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">3. Berapa persentase perbedaan antara Python dan C++?</label>
+                <div class="calculation-grid">
+                    <input type="text" class="calc-input" id="calc1" placeholder="___">
+                    <span>%</span>
+                    <span>-</span>
+                    <input type="text" class="calc-input" id="calc2" placeholder="___">
+                    <span>%</span>
+                    <span>=</span>
+                    <input type="text" class="calc-input" id="calc3" placeholder="___">
+                    <span>%</span>
+                </div>
+                <button class="save-btn" onclick="saveCalculation()">💾 Simpan Jawaban</button>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">4. Urutkan bahasa dari yang paling populer hingga yang paling tidak populer:</label>
+                <div class="ranking-grid">
+                    <div class="ranking-item">
+                        <label>1st:</label>
+                        <input type="text" class="ranking-input" id="rank1" placeholder="________">
+                    </div>
+                    <div class="ranking-item">
+                        <label>4th:</label>
+                        <input type="text" class="ranking-input" id="rank4" placeholder="________">
+                    </div>
+                    <div class="ranking-item">
+                        <label>2nd:</label>
+                        <input type="text" class="ranking-input" id="rank2" placeholder="________">
+                    </div>
+                    <div class="ranking-item">
+                        <label>5th:</label>
+                        <input type="text" class="ranking-input" id="rank5" placeholder="________">
+                    </div>
+                    <div class="ranking-item">
+                        <label>3rd:</label>
+                        <input type="text" class="ranking-input" id="rank3" placeholder="________">
+                    </div>
+                </div>
+                <button class="save-btn" onclick="saveRanking()">💾 Simpan Jawaban</button>
+            </div>
+
+            <h3 class="section-subtitle" style="margin-top: 32px;">🔍 B. Visual Interpretation</h3>
+            <p style="color: #718096; margin-bottom: 20px;">Lengkapi tabel dengan informasi dari infografis:</p>
+
+            <div class="interpretation-table">
+                <div class="interp-row interp-header">
+                    <div class="interp-cell">Programming Language</div>
+                    <div class="interp-cell">Uses/Applications</div>
+                    <div class="interp-cell">Percentage</div>
+                </div>
+                <div class="interp-row">
+                    <div class="interp-cell"><strong>Python</strong></div>
+                    <div class="interp-cell">
+                        <input type="text" class="small-input" id="python1" placeholder="1. _________">
+                        <input type="text" class="small-input" id="python2" placeholder="2. _________">
+                        <input type="text" class="small-input" id="python3" placeholder="3. _________">
+                    </div>
+                    <div class="interp-cell">
+                        <input type="text" class="percent-input" id="pythonPct" placeholder="___%">
+                    </div>
+                </div>
+                <div class="interp-row">
+                    <div class="interp-cell"><strong>JavaScript</strong></div>
+                    <div class="interp-cell">
+                        <input type="text" class="small-input" id="js1" placeholder="1. _________">
+                        <input type="text" class="small-input" id="js2" placeholder="2. _________">
+                    </div>
+                    <div class="interp-cell">
+                        <input type="text" class="percent-input" id="jsPct" placeholder="___%">
+                    </div>
+                </div>
+                <div class="interp-row">
+                    <div class="interp-cell"><strong>Java</strong></div>
+                    <div class="interp-cell">
+                        <input type="text" class="small-input" id="java1" placeholder="1. _________">
+                        <input type="text" class="small-input" id="java2" placeholder="2. _________">
+                    </div>
+                    <div class="interp-cell">
+                        <input type="text" class="percent-input" id="javaPct" placeholder="___%">
+                    </div>
+                </div>
+                <div class="interp-row">
+                    <div class="interp-cell"><strong>C++</strong></div>
+                    <div class="interp-cell">
+                        <input type="text" class="small-input" id="cpp1" placeholder="1. _________">
+                        <input type="text" class="small-input" id="cpp2" placeholder="2. _________">
+                    </div>
+                    <div class="interp-cell">
+                        <input type="text" class="percent-input" id="cppPct" placeholder="___%">
+                    </div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveInterpretation()">💾 Simpan Jawaban Interpretation</button>
+
+            <h3 class="section-subtitle" style="margin-top: 32px;">✅ C. Comparative Analysis</h3>
+            <p style="color: #718096; margin-bottom: 20px;">Pilih jawaban yang benar:</p>
+
+            <div class="question-box">
+                <label class="question-label">1. Which programming language is the most popular?</label>
+                <div class="multiple-choice">
+                    <label class="choice-item">
+                        <input type="radio" name="q1" value="a" id="q1a">
+                        <span>a) JavaScript</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q1" value="b" id="q1b">
+                        <span>b) Python</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q1" value="c" id="q1c">
+                        <span>c) Java</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q1" value="d" id="q1d">
+                        <span>d) C++</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">2. C++ is mainly used for:</label>
+                <div class="multiple-choice">
+                    <label class="choice-item">
+                        <input type="radio" name="q2" value="a" id="q2a">
+                        <span>a) Web development</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q2" value="b" id="q2b">
+                        <span>b) Games and system programming</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q2" value="c" id="q2c">
+                        <span>c) Mobile applications</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q2" value="d" id="q2d">
+                        <span>d) Data science</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">3. The recommended languages for TJKT students are:</label>
+                <div class="multiple-choice">
+                    <label class="choice-item">
+                        <input type="radio" name="q3" value="a" id="q3a">
+                        <span>a) Python and Java</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q3" value="b" id="q3b">
+                        <span>b) JavaScript and C++</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q3" value="c" id="q3c">
+                        <span>c) Python and JavaScript</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q3" value="d" id="q3d">
+                        <span>d) Java and C++</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <label class="question-label">4. Java excels in:</label>
+                <div class="multiple-choice">
+                    <label class="choice-item">
+                        <input type="radio" name="q4" value="a" id="q4a">
+                        <span>a) Game development</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q4" value="b" id="q4b">
+                        <span>b) Enterprise applications</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q4" value="c" id="q4c">
+                        <span>c) Data science</span>
+                    </label>
+                    <label class="choice-item">
+                        <input type="radio" name="q4" value="d" id="q4d">
+                        <span>d) System programming</span>
+                    </label>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveMultipleChoice()">💾 Simpan Jawaban Multiple Choice</button>
+
+            <h3 class="section-subtitle" style="margin-top: 32px;">✔️ D. True or False</h3>
+            <p style="color: #718096; margin-bottom: 20px;">Baca pernyataan dan tulis T (True) atau F (False):</p>
+
+            <div class="tf-table">
+                <div class="tf-row tf-header">
+                    <div class="tf-cell">No</div>
+                    <div class="tf-cell">Statement</div>
+                    <div class="tf-cell">T/F</div>
+                </div>
+                <div class="tf-row">
+                    <div class="tf-cell">1</div>
+                    <div class="tf-cell tf-statement">Python is the most popular programming language</div>
+                    <div class="tf-cell"><input type="text" class="tf-input" id="tf1" placeholder="____" maxlength="1"></div>
+                </div>
+                <div class="tf-row">
+                    <div class="tf-cell">2</div>
+                    <div class="tf-cell tf-statement">C++ has a higher percentage than Java</div>
+                    <div class="tf-cell"><input type="text" class="tf-input" id="tf2" placeholder="____" maxlength="1"></div>
+                </div>
+                <div class="tf-row">
+                    <div class="tf-cell">3</div>
+                    <div class="tf-cell tf-statement">JavaScript is used for websites and mobile apps</div>
+                    <div class="tf-cell"><input type="text" class="tf-input" id="tf3" placeholder="____" maxlength="1"></div>
+                </div>
+                <div class="tf-row">
+                    <div class="tf-cell">4</div>
+                    <div class="tf-cell tf-statement">Python is good for AI and Data Science</div>
+                    <div class="tf-cell"><input type="text" class="tf-input" id="tf4" placeholder="____" maxlength="1"></div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveTrueFalse()">💾 Simpan Jawaban True/False</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-message" id="toastMessage">Jawaban tersimpan!</span>
+    </div>
+
+    <script>
+        const answers = {};
+        let studentData = {};
+
+        function handleLogin() {
+            const name = document.getElementById('loginName').value.trim();
+            const className = document.getElementById('loginClass').value;
+            const errorDiv = document.getElementById('loginError');
+
+            if (!name || !className) {
+                errorDiv.textContent = '⚠️ Mohon isi nama dan pilih kelas terlebih dahulu!';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            studentData = { name, className };
+            document.getElementById('studentName').value = name;
+            document.getElementById('studentClass').value = className;
+            
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainWorksheet').style.display = 'block';
+            
+            showToast('🎉 Selamat datang, ' + name + '!');
+        }
+
+        function toggleObjective(element) {
+            element.classList.toggle('checked');
+            updateProgress();
+        }
+
+        function saveAnswer(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (field && field.value.trim()) {
+                answers[fieldId] = field.value;
+                showToast('💾 Jawaban berhasil disimpan!');
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveMatchingAnswers() {
+            let saved = 0;
+            for (let i = 1; i <= 6; i++) {
+                const field = document.getElementById('match' + i);
+                if (field && field.value.trim()) {
+                    answers['match' + i] = field.value;
+                    saved++;
+                }
+            }
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban matching tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveFillBlankAnswers() {
+            let saved = 0;
+            for (let i = 1; i <= 6; i++) {
+                const field = document.getElementById('blank' + i);
+                if (field && field.value.trim()) {
+                    answers['blank' + i] = field.value;
+                    saved++;
+                }
+            }
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban isi bagian kosong tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveCalculation() {
+            const calc1 = document.getElementById('calc1').value;
+            const calc2 = document.getElementById('calc2').value;
+            const calc3 = document.getElementById('calc3').value;
+            
+            if (calc1 && calc2 && calc3) {
+                answers.calculation = { calc1, calc2, calc3 };
+                showToast('💾 Jawaban kalkulasi tersimpan!');
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi semua bagian kalkulasi!');
+            }
+        }
+
+        function saveRanking() {
+            let saved = 0;
+            for (let i = 1; i <= 5; i++) {
+                const field = document.getElementById('rank' + i);
+                if (field && field.value.trim()) {
+                    answers['rank' + i] = field.value;
+                    saved++;
+                }
+            }
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban ranking tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveInterpretation() {
+            let saved = 0;
+            const fields = ['python1', 'python2', 'python3', 'pythonPct', 'js1', 'js2', 'jsPct', 
+                          'java1', 'java2', 'javaPct', 'cpp1', 'cpp2', 'cppPct'];
+            
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field && field.value.trim()) {
+                    answers[fieldId] = field.value;
+                    saved++;
+                }
+            });
+            
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban interpretation tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveMultipleChoice() {
+            let saved = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected) {
+                    answers['multipleChoice' + i] = selected.value;
+                    saved++;
+                }
+            }
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban multiple choice tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon pilih jawaban terlebih dahulu!');
+            }
+        }
+
+        function saveTrueFalse() {
+            let saved = 0;
+            for (let i = 1; i <= 4; i++) {
+                const field = document.getElementById('tf' + i);
+                if (field && field.value.trim()) {
+                    answers['tf' + i] = field.value;
+                    saved++;
+                }
+            }
+            if (saved > 0) {
+                showToast(`💾 ${saved} jawaban True/False tersimpan!`);
+                updateProgress();
+            } else {
+                showToast('⚠️ Mohon isi jawaban terlebih dahulu!');
+            }
+        }
+
+        function updateProgress() {
+            const totalFields = 50;
+            const filledFields = Object.keys(answers).length;
+            const checkedObjectives = document.querySelectorAll('.objective-item.checked').length;
+            
+            const progress = Math.round(((filledFields + checkedObjectives) / (totalFields + 4)) * 100);
+            
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = progress + '% Selesai';
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Auto-save functionality
+        document.addEventListener('input', function(e) {
+            if (e.target.matches('input[type="text"], textarea, input[type="radio"]')) {
+                const fieldId = e.target.id || e.target.name;
+                if (fieldId && e.target.value) {
+                    // Auto-save after 2 seconds of no typing
+                    clearTimeout(window.autoSaveTimer);
+                    window.autoSaveTimer = setTimeout(() => {
+                        if (e.target.value.trim()) {
+                            answers[fieldId] = e.target.value;
+                            updateProgress();
+                        }
+                    }, 2000);
+                }
+            }
+        });
+
+        // Initialize
+        window.addEventListener('load', function() {
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
